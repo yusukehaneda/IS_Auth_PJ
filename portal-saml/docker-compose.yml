@@ -1,0 +1,14 @@
+# キャンパスポータル（SAML 版）
+#   ・設定値は .env に書く（.env.example をコピーして編集）
+#   ・証明書は ./certs/server.crt / server.key（手順書の openssl コマンドで作成）
+services:
+  portal:
+    build: .
+    container_name: portal-saml
+    env_file: .env
+    volumes:
+      - ./certs:/etc/apache2/ssl:ro
+    ports:
+      - "80:80"
+      - "443:443"
+    restart: unless-stopped

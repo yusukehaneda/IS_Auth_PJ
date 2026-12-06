@@ -1,0 +1,29 @@
+# Keycloak (IdP) — 授業用の最小構成
+#   ・HTTPS(8443) のみで公開
+#   ・証明書は ./certs/server.crt / server.key（手順書の openssl コマンドで作成）
+#   ・FQDN は同じフォルダの .env に書く（KEYCLOAK_FQDN=...）
+services:
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.8.2
+    container_name: keycloak
+    command: start
+    environment:
+      # 初期管理者（初回起動時のみ作成される「一時管理者」）
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: admin
+      # データベース：授業用に Keycloak 内蔵の簡易 DB（ファイル保存）を使う
+      KC_DB: dev-file
+      # 外から見た URL（ブラウザに表示される URL と一致させる）
+      KC_HOSTNAME: https://${KEYCLOAK_FQDN}:8443
+      # HTTPS 用の証明書
+      KC_HTTPS_CERTIFICATE_FILE: /opt/keycloak/conf/certs/server.crt
+      KC_HTTPS_CERTIFICATE_KEY_FILE: /opt/keycloak/conf/certs/server.key
+    volumes:
+      - ./certs:/opt/keycloak/conf/certs:ro
+      - keycloak-data:/opt/keycloak/data
+    ports:
+      - "8443:8443"
+    restart: unless-stopped
+
+volumes:
+  keycloak-data:

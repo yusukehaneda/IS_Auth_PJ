@@ -1,0 +1,13 @@
+# キャンパスポータル（OIDC 版・発展課題）
+#   SAML 版と同じサーバーで動かすため、8443 番ポートで公開する
+services:
+  portal-oidc:
+    build: .
+    container_name: portal-oidc
+    env_file: .env
+    volumes:
+      - ./certs:/etc/apache2/ssl:ro          # このポータルの HTTPS 用証明書
+      - ./keycloak-ca:/etc/keycloak-ca:ro    # Keycloak の証明書（信頼する相手として登録）
+    ports:
+      - "8443:443"
+    restart: unless-stopped

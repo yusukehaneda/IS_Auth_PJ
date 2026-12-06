@@ -1,0 +1,8 @@
+{
+    "name": "is-auth-pj/portal-saml",
+    "description": "Campus Portal (SAML SP) for SSO hands-on",
+    "require": {
+        "php": ">=8.2",
+        "onelogin/php-saml": "^4.6"
+    }
+}

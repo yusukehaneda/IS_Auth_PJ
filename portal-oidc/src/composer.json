@@ -1,0 +1,8 @@
+{
+    "name": "is-auth-pj/portal-oidc",
+    "description": "Campus Portal (OIDC RP) for SSO hands-on",
+    "require": {
+        "php": ">=8.2",
+        "jumbojett/openid-connect-php": "^1.0"
+    }
+}
