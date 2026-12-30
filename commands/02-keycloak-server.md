@@ -87,6 +87,31 @@ sudo docker compose up -d
 sudo docker compose logs -f
 ```
 
+### 起動に失敗したとき（ログに `Killed` / `exited with code 137` が出る）
+
+メモリ不足です。その後に `java.io.EOFException` が繰り返し出ることもありますが、原因は同じです。
+インスタンスタイプが `t3.medium` 未満のときに起きやすいので、スワップ（2GB）を追加してから**コンテナを作り直します**。
+
+`Ctrl + C` でログ表示を抜けてから、まとめてコピーして実行できます。
+
+```bash
+# スワップを 2GB 追加
+sudo fallocate -l 2G /swapfile
+sudo chmod 600 /swapfile
+sudo mkswap /swapfile
+sudo swapon /swapfile
+echo '/swapfile none swap sw 0 0' | sudo tee -a /etc/fstab
+free -h
+
+# 壊れたコンテナを作り直す（-v は付けない）
+cd ~/IS_Auth_PJ/keycloak
+sudo docker compose down
+sudo docker compose up -d
+sudo docker compose logs -f
+```
+
+確認：`free -h` の `Swap:` の行が `2.0Gi` になっていること。
+
 ## 2.8 管理コンソールにログイン
 
 ブラウザで開く URL：
@@ -94,3 +119,14 @@ sudo docker compose logs -f
 ```text
 https://<KEYCLOAK_FQDN>:8443/admin/
 ```
+
+### ブラウザでタイムアウトする（`ERR_CONNECTION_TIMED_OUT`）とき
+
+まず、サーバー上で Keycloak が応答するか確認します。
+
+```bash
+curl -k https://localhost:8443/
+```
+
+- **応答がある** → セキュリティグループが原因です。EC2 のセキュリティグループのインバウンドルールで、**カスタム TCP 8443（送信元 0.0.0.0/0）** が開いているか確認してください。
+- **応答がない** → Keycloak がまだ起動していません。2.7 のログを確認してください。
