@@ -12,7 +12,7 @@
 | 4. Zabbix を SAML でつなぐ | [04-zabbix-saml.md](04-zabbix-saml.md) |
 | 5. キャンパスポータルを立てる | [05-portal.md](05-portal.md) |
 | 6. SSO を体験する | [06-sso-test.md](06-sso-test.md) |
-| 7. 発展：OIDC 版ポータル | [07-advanced-oidc.md](07-advanced-oidc.md) |
+| 7. 発展：OIDC 版ポータル | （第13回で公開） |
 | 8. トラブルシューティング | [08-troubleshooting.md](08-troubleshooting.md) |
 
 ## 使い方

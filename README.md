@@ -32,7 +32,7 @@ AWS Academy 上に **Keycloak（IdP）** を立て、**Zabbix** と **キャン�
 | 4. Zabbix を SAML でつなぐ | [04-zabbix-saml.md](commands/04-zabbix-saml.md) | ブラウザ / Zabbix |
 | 5. キャンパスポータルを立てる | [05-portal.md](commands/05-portal.md) | Portal |
 | 6. SSO を体験する | [06-sso-test.md](commands/06-sso-test.md) | ブラウザ |
-| 7. 発展：OIDC 版ポータル | [07-advanced-oidc.md](commands/07-advanced-oidc.md) | Portal |
+| 7. 発展：OIDC 版ポータル | （第13回で公開） | Portal |
 | 8. トラブルシューティング | [08-troubleshooting.md](commands/08-troubleshooting.md) | ― |
 
 ## リポジトリの中身

@@ -2,3 +2,6 @@
 certs/
 keycloak-ca/
 vendor/
+
+# 第13回で公開するまで GitHub に置かない
+commands/07-advanced-oidc.md
